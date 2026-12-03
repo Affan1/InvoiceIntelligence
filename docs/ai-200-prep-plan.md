@@ -14,6 +14,8 @@
    mock, update the tracker, score log and trap sheet, plus the Prep Hub page if you can open it.
    Don't wait to be asked.
 4. Then remind me to commit and push. Other PCs only see what's been pushed.
+5. For Azure tasks, don't give me commands or flags. Give general steps and what to search for on
+   Microsoft Learn, so I practise finding the answer there myself.
 
 **For me, at the start of a session:** `git pull`, then tell Claude "continue my AI-200 plan".
 
@@ -77,7 +79,7 @@
 
 ## Progress tracker (updated 3 Dec 2026)
 
-**Now: Milestone 0b, step 1.**
+**Now: Milestone 0b, step 2.**
 
 Milestone 0, setup:
 - [x] Azure CLI installed and signed in to the `Practice AI-200` subscription
@@ -86,7 +88,7 @@ Milestone 0, setup:
 - [ ] Visual Studio **Azure development** workload
 
 Milestone 0b, real Blob Storage (details below):
-- [ ] Step 1: resource group and storage account
+- [x] Step 1: resource group and storage account (`invoiceintelaffan01`)
 - [ ] Step 2: Storage Blob Data Contributor role
 - [ ] Step 3: API uses `DefaultAzureCredential`
 - [ ] Step 4: Azurite and unused packages removed
@@ -279,6 +281,10 @@ Each milestone is a set of features I build, a review of each step, and a 5-ques
   correlation filters for equality only.
 
 **Secure and monitor**
+- `SubscriptionNotFound` when creating a resource in a new subscription usually means the
+  **resource provider isn't registered** (for example, `Microsoft.Storage`).
+- Storage **shared key access is allowed unless you turn it off**. RBAC roles don't disable the
+  keys. Turning it off also blocks account and service SAS, but not user delegation SAS.
 - **Key Vault Reader and Contributor are management plane** and can't read secrets. Use Key Vault
   Secrets User and the other data-plane roles.
 - Built-in auto-rotation covers **keys, not secrets**. Rotate secrets with `SecretNearExpiry`,
