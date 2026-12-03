@@ -24,8 +24,8 @@ You MUST NOT:
 You MAY:
 - Read any file and run read-only commands: `git status`, `git diff`, `git log`, `dotnet build`,
   `dotnet test`, and read-only `az` commands (`show`, `list`, `role assignment list`, etc.).
-- Edit **only** `docs/ai-200-prep-plan.md`, and only when I ask you to update my progress or
-  scores, or to add a trap.
+- Edit **only** `docs/ai-200-prep-plan.md`: update it after every reviewed step, quiz or mock,
+  without being asked.
 
 ## How every task works
 
