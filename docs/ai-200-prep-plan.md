@@ -25,7 +25,7 @@
    identity (office laptops default to the office one).
 3. Install the Azure CLI, then run `az login --tenant <tenant-id>`. Plain `az login` fails on MFA.
    The tenant id is in the Azure portal, under Microsoft Entra ID.
-4. Check that `az account show` says `Practice AI-200`.
+4. Check that `az account show` says `Practice AI-103`. That's the subscription this project uses.
 
 ## Exam facts
 
@@ -82,10 +82,10 @@
 **Now: Milestone 0b, step 2.**
 
 Milestone 0, setup:
-- [x] Azure CLI installed and signed in to the `Practice AI-200` subscription
-- [ ] Budget alerts at 50% and 90% (a $15 budget already exists)
-- [ ] Docker Desktop installed (needed for Milestone 1)
-- [ ] Visual Studio **Azure development** workload
+- [x] Azure CLI installed and signed in to the `Practice AI-103` subscription
+- [ ] Budget alerts at 50% and 90% (the $15 budget only has one alert, at 75%)
+- [x] Docker Desktop installed (start it before Milestone 1)
+- [x] Visual Studio **Azure development** workload
 
 Milestone 0b, real Blob Storage (details below):
 - [x] Step 1: resource group and storage account (`invoiceintelaffan01`)
@@ -107,7 +107,7 @@ Then:
 - [ ] Milestone 5: Events out
 - [ ] Milestone 6: Secure
 - [ ] Milestone 7: Observe
-- [ ] Milestone 8: App Service and AKS
+- [ ] Milestone 8: App Service and AKS, plus the portfolio finish
 - [ ] Mock 3 (75% or more)
 - [ ] Mock 4 (75% or more), then book the exam
 
@@ -141,7 +141,7 @@ Done when the upload works against real Azure with no keys anywhere, build and t
   OpenAI (pay per token).
 - Keep cheap services in `rg-invoiceintel-core`, and expensive ones in `rg-invoiceintel-temp`,
   which gets deleted after each session. Bicep makes rebuilding one command.
-- Budget alert set at $20, with alerts at 50% and 90%.
+- The Azure budget is $15 with one alert at 75%. Add alerts at 50% and 90%.
 
 ## The course: milestones, quizzes and mocks
 
@@ -191,6 +191,8 @@ Each milestone is a set of features I build, a review of each step, and a 5-ques
   filter.
 - **pgvector**: a "similar vendors / line items" endpoint. HNSW + `vector_cosine_ops`, `halfvec`,
   and connections through **PgBouncer on port 6432**.
+- **Tenant isolation test:** prove tenant A can never get tenant B's invoices from Cosmos DB or
+  PostgreSQL. Extend it to `POST /ask` and the Redis cache in Milestone 4.
 - **Exam facts:** 20 GB per logical partition. A query with the partition key is cheap, and one
   without it searches every partition. 429 with enough RUs means a hot partition. Exclude big,
   unfiltered paths from indexing. Session gives read-your-own-writes. The operator class must
@@ -223,6 +225,8 @@ Each milestone is a set of features I build, a review of each step, and a 5-ques
 
 ### Milestone 6: Secure (Domain 4)
 - Managed identity everywhere, and zero connection strings.
+- **Entra ID sign-in on the API:** take the tenant id from the token's claims and remove the
+  temporary `X-Tenant-Id` header. A request without a valid token gets a 401.
 - Key Vault: a per-tenant webhook signing secret. The app reads it with **Key Vault Secrets
   User**. App Service and Container Apps use Key Vault references.
 - **Secret rotation:** `SecretNearExpiry` goes through Event Grid to a Function, which writes a new
@@ -235,6 +239,7 @@ Each milestone is a set of features I build, a review of each step, and a 5-ques
   `InvoiceIntelligence.Rag` (with `AddSource`!). Tenant id as a span tag.
 - Trace one upload from the API through Blob, Function, Service Bus and Worker.
 - KQL: p95 per operation, cache hit rate per tenant, ingestion latency, DLQ count, and a workbook.
+- Save screenshots of the end-to-end trace and the workbook for the README.
 
 ### Milestone 8: App Service and AKS, built small (Domain 1)
 - A tenant admin portal (a small Blazor Server app) as a **container on App Service**, pulling
@@ -242,6 +247,10 @@ Each milestone is a set of features I build, a review of each step, and a 5-ques
 - `deploy/k8s/` manifests for the Worker on **Docker Desktop Kubernetes**. Troubleshoot with
   `logs --previous`, `describe` and `get endpoints`. Break the selector, then fix it. Use a
   ConfigMap and a Secret. Read up on AKS + ACR (`--attach-acr`). No real cluster.
+- **Portfolio finish** (not on the exam, so it can wait until after it): a 2-minute demo video
+  (upload an invoice, ask a question, show the cited answer). Add the video and the Milestone 7
+  screenshots to the README. Update the README, `docs/architecture.md` and
+  `docs/ai-200-roadmap.md`, which still describe the old 8-week plan or Azure SQL.
 
 ### Mock 3: 25 questions, target 75% or more
 ### Mock 4: full exam, 50 questions, 120 minutes, answers only at the end. Target 75% or more, then book.
