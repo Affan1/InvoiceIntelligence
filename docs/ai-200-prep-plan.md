@@ -5,6 +5,26 @@
 > the copy Claude Code reads).
 > Goal: two mocks in a row at **75% or more**, then book the exam.
 
+## Resume here (any session, any PC)
+
+**For Claude:**
+1. Read `CLAUDE.md` and this file, then continue from **Now** in the progress tracker.
+2. Check the real state (`git status`, `git log`, read-only `az`) before trusting the tracker.
+3. I've given standing permission to keep this file updated. After every reviewed step, quiz or
+   mock, update the tracker, score log and trap sheet, plus the Prep Hub page if you can open it.
+   Don't wait to be asked.
+4. Then remind me to commit and push. Other PCs only see what's been pushed.
+
+**For me, at the start of a session:** `git pull`, then tell Claude "continue my AI-200 plan".
+
+**For me, on a new PC:**
+1. Clone with `git clone https://Affan1@github.com/Affan1/InvoiceIntelligence.git`.
+2. In the repo, set `git config user.name` and `git config user.email` to my personal GitHub
+   identity (office laptops default to the office one).
+3. Install the Azure CLI, then run `az login --tenant <tenant-id>`. Plain `az login` fails on MFA.
+   The tenant id is in the Azure portal, under Microsoft Entra ID.
+4. Check that `az account show` says `Practice AI-200`.
+
 ## Exam facts
 
 - **AI-200: Developing AI Cloud Solutions on Azure**, which earns the Azure AI Cloud Developer
@@ -55,11 +75,45 @@
   - **Cosmos DB for NoSQL** for chunk vectors and chat history. Qdrant stays local-only, if used.
   - No AKS cluster (it would blow the budget). Practise manifests on Docker Desktop Kubernetes.
 
+## Progress tracker (updated 3 Dec 2026)
+
+**Now: Milestone 0b, step 1.**
+
+Milestone 0, setup:
+- [x] Azure CLI installed and signed in to the `Practice AI-200` subscription
+- [ ] Budget alerts at 50% and 90% (a $15 budget already exists)
+- [ ] Docker Desktop installed (needed for Milestone 1)
+- [ ] Visual Studio **Azure development** workload
+
+Milestone 0b, real Blob Storage (details below):
+- [ ] Step 1: resource group and storage account
+- [ ] Step 2: Storage Blob Data Contributor role
+- [ ] Step 3: API uses `DefaultAzureCredential`
+- [ ] Step 4: Azurite and unused packages removed
+- [ ] Step 5: clear 403 logging
+- [ ] Step 6: upload verified in Azure
+- [ ] Step 7: docs updated
+- [ ] 5-question quiz
+
+Then:
+- [ ] Milestone 1: Containers
+- [ ] Milestone 2: Ingestion pipeline
+- [ ] Quiz: Service Bus and Event Grid traps
+- [ ] Milestone 3: Data layer
+- [ ] Mock 2 (65% or more)
+- [ ] Milestone 4: RAG and Redis semantic cache
+- [ ] Milestone 5: Events out
+- [ ] Milestone 6: Secure
+- [ ] Milestone 7: Observe
+- [ ] Milestone 8: App Service and AKS
+- [ ] Mock 3 (75% or more)
+- [ ] Mock 4 (75% or more), then book the exam
+
 ## Current task: Milestone 0b, real Blob Storage (in progress)
 
 Switch the upload from Azurite to a real Storage account, passwordless.
 
-1. Create `rg-invoiceintel-core` (uaenorth) and the storage account `invoiceintel<suffix>`:
+1. Register the `Microsoft.Storage` resource provider (new subscription). Create `rg-invoiceintel-core` (uaenorth) and the storage account `invoiceintel<suffix>`:
    StorageV2, Standard_LRS, `--allow-shared-key-access false`, TLS 1.2 minimum, no public blob
    access.
 2. Assign **my user** the **Storage Blob Data Contributor** role, scoped to the storage account.
