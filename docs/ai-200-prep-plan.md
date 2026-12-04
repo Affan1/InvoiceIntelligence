@@ -81,7 +81,7 @@
 
 ## Progress tracker (updated 4 Dec 2026)
 
-**Now: Milestone 0b, step 6.**
+**Now: Milestone 0b, the 5-question quiz.**
 
 Milestone 0, setup:
 - [x] Azure CLI installed and signed in to the `Practice AI-200` subscription
@@ -95,8 +95,8 @@ Milestone 0b, real Blob Storage (details below):
 - [x] Step 3: API uses `DefaultAzureCredential`
 - [x] Step 4: Azurite and unused packages removed
 - [x] Step 5: clear 403 logging
-- [ ] Step 6: upload verified in Azure
-- [ ] Step 7: docs updated
+- [x] Step 6: upload verified in Azure
+- [x] Step 7: docs updated
 - [ ] 5-question quiz
 
 Then:

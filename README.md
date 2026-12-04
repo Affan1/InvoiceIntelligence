@@ -48,7 +48,16 @@ OpenTelemetry · Log Analytics.
 dotnet build
 ```
 
-Run locally via Aspire:
+## Run locally
+
+The API saves invoices to a real Azure Storage account, with no keys. Before you run it:
+
+1. Sign in with `az login`.
+2. Give your user the **Storage Blob Data Contributor** role on the storage account.
+3. Set `Storage:BlobUri` in `src/InvoiceIntelligence.Api/appsettings.Development.json` to your
+   account's blob endpoint.
+
+Then start it with Aspire:
 
 ```bash
 dotnet run --project src/InvoiceIntelligence.AppHost

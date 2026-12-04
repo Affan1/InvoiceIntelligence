@@ -1,8 +1,8 @@
 # Week 1 — Upload API: step-by-step
 
 > Your first build slice: a PDF uploaded through the API lands in Blob Storage.
-> Build it **locally against Azurite** (no Azure, no cost). You write all the code — each step
-> says *what to do* and *done when*; bring the code back for review when a step says so.
+> Run it **on your laptop against a real Azure Storage account** (costs pennies). You write all the
+> code — each step says *what to do* and *done when*; bring the code back for review when a step says so.
 
 **Scope:** upload only. No OCR, no database, no queue, no auth yet.
 
@@ -15,13 +15,12 @@
 
 ## Step 0 — Before you start (prerequisites)
 
-- [ ] Docker Desktop installed and running.
-- [ ] Start **Azurite** (the local Blob emulator), e.g. `docker run -p 10000:10000 mcr.microsoft.com/azure-storage/azurite`
-      — or the Azurite VS/VS Code tool.
-- [ ] Install **Azure Storage Explorer** (to see your blobs) and connect it to Azurite (Local & Attached → Emulator).
+- [ ] Install the Azure CLI and sign in with `az login`.
+- [ ] Create a storage account with shared key access and public blob access turned off.
+- [ ] Give your user the **Storage Blob Data Contributor** role on that storage account.
 - [ ] Confirm the solution still builds: `dotnet build`.
 
-**Done when:** Azurite is running and Storage Explorer shows the local emulator.
+**Done when:** you can list the account's containers with your own sign-in, without a key.
 
 ---
 
@@ -43,7 +42,7 @@
       (the blob name or URI).
 
 **Why:** the API depends on this interface, not on the Azure SDK. Keeps Core clean and lets you
-swap Azurite ↔ real Azure later.
+swap in a fake for tests.
 
 **Done when:** the interface compiles in Core. (No implementation yet.)
 
@@ -75,11 +74,11 @@ swap Azurite ↔ real Azure later.
 ## Step 4 — Register the clients in DI (Api)
 
 - [ ] In the API's startup, register the `BlobServiceClient` (use `AddAzureClients` from
-      `Microsoft.Extensions.Azure`) pointing at **Azurite's dev connection string** for now.
+      `Microsoft.Extensions.Azure`) with the storage account's **URI**, not a connection string.
 - [ ] Register your `IInvoiceStorage` → implementation.
 
-**Note:** later, for real Azure, you swap the connection string for the account URI +
-`DefaultAzureCredential` — that's the only line that changes.
+**Note:** `AddAzureClients` uses `DefaultAzureCredential` by default, so the same code uses your own
+sign-in on your laptop and a managed identity in Azure.
 
 **Done when:** the app starts without DI errors.
 
@@ -102,11 +101,13 @@ swap Azurite ↔ real Azure later.
 
 ## Step 6 — Configure the connection (Api)
 
-- [ ] Put Azurite's dev connection string in **user secrets** (not appsettings), e.g.
-      `dotnet user-secrets set "Storage:ConnectionString" "UseDevelopmentStorage=true"`.
-- [ ] Read it in the DI registration.
+- [ ] Put the account's blob endpoint in `appsettings.Development.json` as `Storage:BlobUri`. It's only
+      an address, not a secret.
+- [ ] Read it in the DI registration, and stop the app with a clear error if it's missing.
+- [ ] In `launchSettings.json`, set `AZURE_TOKEN_CREDENTIALS` to `AzureCliCredential`, so your laptop
+      uses your Azure CLI sign-in.
 
-**Done when:** no connection string is hard-coded in source.
+**Done when:** there's no key or connection string anywhere in the repo.
 
 ---
 
@@ -114,8 +115,9 @@ swap Azurite ↔ real Azure later.
 
 - [ ] Run the API (`dotnet run --project src/InvoiceIntelligence.Api`, or via the Aspire AppHost).
 - [ ] Upload a real PDF — use the API project's `.http` file, or:
-      `curl -F "file=@invoice.pdf" -H "X-Tenant-Id: tenant-a" http://localhost:<port>/invoices`
-- [ ] Confirm in **Azure Storage Explorer** that the blob appears at `tenant-a/<guid>.pdf`.
+      `curl -F "file=@invoice.pdf" -H "X-Tenant-Id: 11111111-1111-1111-1111-111111111111" http://localhost:5243/invoices`
+- [ ] Confirm in the **Azure portal** or with `az storage blob list` that the blob appears at
+      `{tenantId}/{invoiceId}.pdf`.
 - [ ] Try a non-PDF and an oversized file — confirm they're rejected.
 
 **Done when:** a PDF lands in the right tenant path and bad uploads are rejected.
@@ -134,8 +136,8 @@ swap Azurite ↔ real Azure later.
 ## Definition of done for Week 1 (this slice)
 
 A PDF uploaded through the API is stored in Blob at a **tenant-scoped path**, with validation,
-no secrets in source, running locally on Azurite — and the same code is ready to point at real
-Azure Blob by swapping the connection to managed identity later.
+and no secrets in source. It runs on your laptop with your own sign-in, and the same code can run in
+Azure with a managed identity.
 
 ## What's next (not now)
 
