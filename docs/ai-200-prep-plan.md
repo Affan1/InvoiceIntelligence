@@ -64,6 +64,7 @@
 | 2 Dec 2026 | Mock 1, baseline, no preparation | 13/25 (52%) | Containers 2/5 · Data 5/10 · Connect 4/6 · Secure 2/4 |
 | 2 Dec 2026 | Lesson quiz: Cosmos partitioning | 2/5 | Never used Cosmos, so do hands-on first |
 | 4 Dec 2026 | Milestone 0b quiz: storage access | 2/5 | Missed: role scope, shared keys and SAS, choosing a managed identity |
+| 4 Dec 2026 | Round 2: retest, then Service Bus | 4/5 | Got all three earlier misses right. Missed: the `$Default` rule. Next question: Service Bus sessions |
 
 ## Project status (as of 3 Dec 2026)
 
