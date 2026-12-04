@@ -79,7 +79,7 @@
 
 ## Progress tracker (updated 4 Dec 2026)
 
-**Now: Milestone 0b, step 3.**
+**Now: Milestone 0b, step 4.**
 
 Milestone 0, setup:
 - [x] Azure CLI installed and signed in to the `Practice AI-200` subscription
@@ -90,7 +90,7 @@ Milestone 0, setup:
 Milestone 0b, real Blob Storage (details below):
 - [x] Step 1: resource group and storage account (`invoiceintelaffan01`)
 - [x] Step 2: Storage Blob Data Contributor role
-- [ ] Step 3: API uses `DefaultAzureCredential`
+- [x] Step 3: API uses `DefaultAzureCredential`
 - [ ] Step 4: Azurite and unused packages removed
 - [ ] Step 5: clear 403 logging
 - [ ] Step 6: upload verified in Azure
@@ -296,6 +296,8 @@ Each milestone is a set of features I build, a review of each step, and a 5-ques
   keys. Turning it off also blocks account and service SAS, but not user delegation SAS.
 - `Cannot find user or service principal` when assigning a role: a personal (guest) account's
   sign-in name isn't its email. Assign by **object ID** instead.
+- `DefaultAzureCredential` tries **managed identity before developer sign-ins**. If that hangs on a
+  laptop, or it picks the wrong account, set `AZURE_TOKEN_CREDENTIALS` (no code change).
 - **Key Vault Reader and Contributor are management plane** and can't read secrets. Use Key Vault
   Secrets User and the other data-plane roles.
 - Built-in auto-rotation covers **keys, not secrets**. Rotate secrets with `SecretNearExpiry`,

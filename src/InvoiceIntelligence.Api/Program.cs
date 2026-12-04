@@ -10,11 +10,14 @@ var builder = WebApplication.CreateBuilder(args);
 builder.Services.AddOpenApi();
 builder.Services.AddScoped<IInvoiceStorage, InvoiceStorage>();
 
-builder.Services.AddAzureClients(async clientBuilder =>
+var blobUri = builder.Configuration["Storage:BlobUri"]
+    ?? throw new InvalidOperationException("Storage:BlobUri is missing.");
+
+builder.Services.AddAzureClients(clientBuilder =>
 {
     // Register clients for each service
     clientBuilder.AddBlobServiceClient(
-        builder.Configuration.GetConnectionString("Storage"));
+        new Uri(blobUri));
 });
 var app = builder.Build();
 
