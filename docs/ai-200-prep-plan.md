@@ -63,6 +63,7 @@
 | 2 Dec 2026 | Warm-up (3 questions) | 1/3 | Missed: az acr build, Key Vault Reader role |
 | 2 Dec 2026 | Mock 1, baseline, no preparation | 13/25 (52%) | Containers 2/5 · Data 5/10 · Connect 4/6 · Secure 2/4 |
 | 2 Dec 2026 | Lesson quiz: Cosmos partitioning | 2/5 | Never used Cosmos, so do hands-on first |
+| 4 Dec 2026 | Milestone 0b quiz: storage access | 2/5 | Missed: role scope, shared keys and SAS, choosing a managed identity |
 
 ## Project status (as of 3 Dec 2026)
 
@@ -81,7 +82,7 @@
 
 ## Progress tracker (updated 4 Dec 2026)
 
-**Now: Milestone 0b, the 5-question quiz.**
+**Now: Milestone 1, Containers.** Retest the three Milestone 0b misses in its quiz.
 
 Milestone 0, setup:
 - [x] Azure CLI installed and signed in to the `Practice AI-200` subscription
@@ -97,7 +98,7 @@ Milestone 0b, real Blob Storage (details below):
 - [x] Step 5: clear 403 logging
 - [x] Step 6: upload verified in Azure
 - [x] Step 7: docs updated
-- [ ] 5-question quiz
+- [x] 5-question quiz (2/5)
 
 Then:
 - [ ] Milestone 1: Containers
@@ -113,7 +114,7 @@ Then:
 - [ ] Mock 3 (75% or more)
 - [ ] Mock 4 (75% or more), then book the exam
 
-## Current task: Milestone 0b, real Blob Storage (in progress)
+## Milestone 0b, real Blob Storage (done 4 Dec 2026)
 
 Switch the upload from Azurite to a real Storage account, passwordless.
 
@@ -300,6 +301,10 @@ Each milestone is a set of features I build, a review of each step, and a 5-ques
   sign-in name isn't its email. Assign by **object ID** instead.
 - `DefaultAzureCredential` tries **managed identity before developer sign-ins**. If that hangs on a
   laptop, or it picks the wrong account, set `AZURE_TOKEN_CREDENTIALS` (no code change).
+- If the app **must not** reach other containers, scope the role to the **container**. A role on the
+  storage account covers every container in it.
+- With **user-assigned** identities, set `AZURE_CLIENT_ID` to the identity's **client ID** so
+  `DefaultAzureCredential` knows which one to use. Role assignments use the **object ID**.
 - **Key Vault Reader and Contributor are management plane** and can't read secrets. Use Key Vault
   Secrets User and the other data-plane roles.
 - Built-in auto-rotation covers **keys, not secrets**. Rotate secrets with `SecretNearExpiry`,
