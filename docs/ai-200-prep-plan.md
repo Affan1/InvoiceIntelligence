@@ -25,7 +25,7 @@
    identity (office laptops default to the office one).
 3. Install the Azure CLI, then run `az login --tenant <tenant-id>`. Plain `az login` fails on MFA.
    The tenant id is in the Azure portal, under Microsoft Entra ID.
-4. Check that `az account show` says `Practice AI-103`. That's the subscription this project uses.
+4. Check that `az account show` says `Practice AI-200`. That's the subscription this project uses.
 
 ## Exam facts
 
@@ -82,7 +82,7 @@
 **Now: Milestone 0b, step 2.**
 
 Milestone 0, setup:
-- [x] Azure CLI installed and signed in to the `Practice AI-103` subscription
+- [x] Azure CLI installed and signed in to the `Practice AI-200` subscription
 - [ ] Budget alerts at 50% and 90% (the $15 budget only has one alert, at 75%)
 - [x] Docker Desktop installed (start it before Milestone 1)
 - [x] Visual Studio **Azure development** workload
