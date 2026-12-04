@@ -52,6 +52,8 @@
 - **Never used** (build first, then quiz): Docker/ACR/Container Apps/KEDA/AKS, Cosmos DB,
   PostgreSQL + pgvector, Azure Managed Redis, Azure Functions, Application Insights /
   OpenTelemetry / KQL.
+- **New to the Azure CLI:** I've mostly used the Azure portal, so explain CLI commands by comparing
+  them to the portal.
 - Where I've used a service, I score well. Where I haven't, I'm guessing.
 
 ### Score log
@@ -79,7 +81,7 @@
 
 ## Progress tracker (updated 4 Dec 2026)
 
-**Now: Milestone 0b, step 4.**
+**Now: Milestone 0b, step 6.**
 
 Milestone 0, setup:
 - [x] Azure CLI installed and signed in to the `Practice AI-200` subscription
@@ -91,8 +93,8 @@ Milestone 0b, real Blob Storage (details below):
 - [x] Step 1: resource group and storage account (`invoiceintelaffan01`)
 - [x] Step 2: Storage Blob Data Contributor role
 - [x] Step 3: API uses `DefaultAzureCredential`
-- [ ] Step 4: Azurite and unused packages removed
-- [ ] Step 5: clear 403 logging
+- [x] Step 4: Azurite and unused packages removed
+- [x] Step 5: clear 403 logging
 - [ ] Step 6: upload verified in Azure
 - [ ] Step 7: docs updated
 - [ ] 5-question quiz
