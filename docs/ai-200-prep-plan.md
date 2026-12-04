@@ -16,6 +16,10 @@
 4. Then remind me to commit and push. Other PCs only see what's been pushed.
 5. For Azure tasks, don't give me commands or flags. Give general steps and what to search for on
    Microsoft Learn, so I practise finding the answer there myself.
+6. **I write the steps first.** This replaces "Plan" in `CLAUDE.md`. At the start of each milestone,
+   give me only the goal and ask for my steps in plain English, without looking anything up. Then
+   correct them: what's missing, wrong or out of order. If I'm stuck, give one hint before giving me
+   the step. Log how many of the needed steps I got on my own in the score log (for example, "3 of 5").
 
 **For me, at the start of a session:** `git pull`, then tell Claude "continue my AI-200 plan".
 
@@ -83,7 +87,13 @@
 
 ## Progress tracker (updated 4 Dec 2026)
 
-**Now: Milestone 1, Containers.** Retest the three Milestone 0b misses in its quiz.
+**Now: Milestone 1, Containers.** First, I write my own steps for getting the API running in a
+container on my laptop.
+
+**Am I really improving?** Two checks:
+- [ ] Memory: on or after 11 Dec 2026, 5 new questions on storage access and the `$Default` rule, with
+      no revision first. Target: 4/5.
+- [ ] Planning: my "steps on my own" score goes up from Milestone 1 to Milestone 3.
 
 Milestone 0, setup:
 - [x] Azure CLI installed and signed in to the `Practice AI-200` subscription
